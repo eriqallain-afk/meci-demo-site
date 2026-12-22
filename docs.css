@@ -11,3 +11,4 @@
 .doc th,.doc td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}.doc th{color:var(--gold-light);font-weight:600}
 .doc-source{margin-top:50px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media(max-width:850px){.doc-shell{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:28px}.doc-menu{position:static}}
+.doc .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:540px){.doc .resource-grid{grid-template-columns:minmax(0,1fr)}}
