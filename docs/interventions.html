@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parcours d&#x27;intervention et dossier | MECI</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../eaia-theme.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="presentation.html">Présentation et guide</a><a href="commandes.html">Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html" aria-current=page>Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<h1 id="parcours-dintervention-et-dossier">Parcours d'intervention et dossier</h1>
+<h2 id="usine">Usine</h2>
+<ol>
+<li>RouterIA qualifie la demande. DossierIA ouvre un dossier pseudonymisé. LiaisonMaster prépare les prérequis et désigne l’équipe responsable pour chaque volet.</li>
+<li>Le technicien et l’équipe TI établissent les flux attendus, les accès, les seuils et les preuves autorisées. Utiliser une VM de staging dédiée si l’usine le confirme. La topologie de la VM, le compte de lecture, le coffre et la sortie API sont à mettre en place par l’administrateur du site.</li>
+<li>EndpointAuditor, AccessAuditor et NetworkAuditor analysent les preuves lues et remises par le technicien. ReportMaster établit l’état initial sur la base des contrôles attendus.</li>
+<li>DeployMaster prépare une fiche par vague avec version, méthode de détection, prérequis, fenêtre, pilote, sauvegarde applicable, seuil d’arrêt et retour arrière vérifiable. L’administrateur du site doit valider la commande fournisseur, le déroulé et la méthode de restauration avant l’application en site contrôlé. Conserver la référence de décision et les résultats dans le dossier.</li>
+<li>FlowTester prépare un essai sur données synthétiques. Vérifier réception, intégrité, entrée ERP et transmission vers un simulateur ou environnement approuvé. L’équipe TI exécute l’essai, relève les horodatages et confirme le résultat à chaque étape.</li>
+<li>ReportMaster produit le brouillon de PV avec les réserves. DossierIA regroupe les preuves et décisions. QAMaster examine la couverture et les contradictions.</li>
+</ol>
+<h2 id="distributeur">Distributeur</h2>
+<p>Le technicien travaille sur son poste ou reçoit les résultats de l’équipe TI du distributeur. Documenter l’accord écrit avant toute collecte ou intervention sur ses postes. Vérifier localement la performance, la protection, le pare-feu et les droits applicatifs. Coordonner la preuve de réception de la soumission avec l’usine. Pour les autres volets, ouvrir un dossier usine distinct avec l’intervenant autorisé.</p>
+<h2 id="dossier">Dossier</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Consignation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Référence et contexte</td>
+<td>Identifiant pseudonymisé, usine ou distributeur et rattachement si applicable</td>
+</tr>
+<tr>
+<td>Intervenants</td>
+<td>Rôles, propriétaire de chaque action et canal de coordination</td>
+</tr>
+<tr>
+<td>Chronologie</td>
+<td>Date et heure, état préparé/appliqué/vérifié, acteur, référence de preuve</td>
+</tr>
+<tr>
+<td>Prérequis</td>
+<td>Accès, données synthétiques, paramètres fournisseur, fenêtre, autorisations</td>
+</tr>
+<tr>
+<td>Vagues</td>
+<td>Version, cibles approuvées, contrôle initial, résultat, procédure de retour et décision humaine</td>
+</tr>
+<tr>
+<td>Écarts</td>
+<td>Gravité, preuve, effet observé, responsable, prochaine vérification</td>
+</tr>
+<tr>
+<td>Clôture</td>
+<td>Rapport, réserves, éléments en attente et décision référencée</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="proces-verbal-de-recette">Procès-verbal de recette</h2>
+<ol>
+<li>Indiquer le périmètre, la version et la date de l’essai.</li>
+<li>Associer chaque critère à sa preuve et à son résultat.</li>
+<li>Insérer la couverture, la réussite et les conditions de reproduction.</li>
+<li>Lister les écarts ouverts, réserves et cas à reprendre.</li>
+<li>Inscrire l’état BROUILLON et réserver la décision au signataire désigné.</li>
+</ol>
+<p class="doc-source">Document mis à jour le 2026-12-20. MECI est en phase d'essai.</p></article></main>
+</body>
+</html>

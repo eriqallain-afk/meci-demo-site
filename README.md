@@ -1,5 +1,16 @@
-# Site de démonstration MECI
+# Site MECI
 
-Site statique : démonstration interactive d'un audit de distributeur, avec données fictives. Aucune connexion, aucun envoi, aucune action réelle.
+Site statique pour MEC-INOV : démonstration interactive (données fictives) et documentation d'utilisation.
 
 **Dépôt public :** n'y déposer aucun prix, document interne, donnée de client ou clé d'accès.
+
+## Mettre la documentation à jour
+
+Les pages de `docs/` sont générées à partir du dépôt PRODUCT__MEC_INOV. Ne pas les modifier à la main.
+
+```bash
+pip install markdown
+python scripts/construire_docs.py ../PRODUCT__MEC_INOV
+```
+
+Le script lit la branche `origin/main` (faire `git fetch` avant), publie seulement les documents déclarés dans `PAGES` et s'arrête s'il trouve un contenu à ne pas publier.

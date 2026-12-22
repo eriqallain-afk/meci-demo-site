@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Commandes des assistants | MECI</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../eaia-theme.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="presentation.html">Présentation et guide</a><a href="commandes.html" aria-current=page>Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<h1 id="commandes-des-assistants">Commandes des assistants</h1>
+<p>Écrivez la commande dans l'assistant indiqué. Remplacez le texte entre crochets par votre information.</p>
+<h2 id="accueil-et-dossiers">Accueil et dossiers</h2>
+<h3 id="meci-ops-routeria">MECI-OPS-RouterIA</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/route [message]</code></td>
+<td>Analyser et router une demande</td>
+</tr>
+<tr>
+<td><code>/intent [texte]</code></td>
+<td>Identifier l'intention sans router</td>
+</tr>
+<tr>
+<td><code>/agents</code></td>
+<td>Lister les agents disponibles</td>
+</tr>
+<tr>
+<td><code>/intents</code></td>
+<td>Lister les intentions couvertes</td>
+</tr>
+<tr>
+<td><code>/escalate [raison]</code></td>
+<td>Escalader à l'humain</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-ops-dossieria">MECI-OPS-DossierIA</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dossier [code]</code></td>
+<td>Ouvrir ou consulter un dossier</td>
+</tr>
+<tr>
+<td><code>/archiver [événement]</code></td>
+<td>Ajouter une entrée</td>
+</tr>
+<tr>
+<td><code>/trace [soumission ou commande]</code></td>
+<td>Afficher la chaîne de traçabilité</td>
+</tr>
+<tr>
+<td><code>/clore [code]</code></td>
+<td>Clôturer avec contrôle de complétude</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="soumissions">Soumissions</h2>
+<h3 id="meci-planreader">MECI-PlanReader</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/lire-plan [fichier]</code></td>
+<td>Extraire portes et fenêtres d'un plan</td>
+</tr>
+<tr>
+<td><code>/verifier-plan</code></td>
+<td>Réconcilier tableau et plans, lister les anomalies</td>
+</tr>
+<tr>
+<td><code>/exporter-liste</code></td>
+<td>Exporter la liste validée (tableau, CSV)</td>
+</tr>
+<tr>
+<td><code>/corriger [repère]</code></td>
+<td>Appliquer une correction du vendeur et l'historiser</td>
+</tr>
+<tr>
+<td><code>/questions</code></td>
+<td>Lister les questions ouvertes pour le vendeur</td>
+</tr>
+<tr>
+<td><code>/descriptif-ouvertures</code></td>
+<td>Fichier descriptif des portes et fenêtres (types, ouvertures, provenance) et document lisible</td>
+</tr>
+<tr>
+<td><code>/lots-plan [plan] [pages]</code></td>
+<td>Découper un gros plan en lots de pages</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-quotemaster">MECI-QuoteMaster</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/soumission [liste validée]</code></td>
+<td>Préparer la soumission (fichier Diamant par défaut, chiffrage par catalogue en repli)</td>
+</tr>
+<tr>
+<td><code>/questions-vendeur [SOUM]</code></td>
+<td>Lister les questions obligatoires sans réponse ni défaut</td>
+</tr>
+<tr>
+<td><code>/reviser [SOUM] [changements]</code></td>
+<td>Créer une nouvelle version avec différences</td>
+</tr>
+<tr>
+<td><code>/verifier-soumission</code></td>
+<td>Contrôle de cohérence (quantités, provenance, sens d'ouverture, prix manquants en mode catalogue)</td>
+</tr>
+<tr>
+<td><code>/export-erp</code></td>
+<td>Fichier <code>.json</code> complet pour l'import dans Diamant (mode test) ; en mode catalogue, format d'import fourni</td>
+</tr>
+<tr>
+<td><code>/a-confirmer</code></td>
+<td>Lister les éléments à confirmer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-ordermaster">MECI-OrderMaster</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/commande [SOUM]</code></td>
+<td>Préparer la commande à partir d'une soumission approuvée et acceptée</td>
+</tr>
+<tr>
+<td><code>/recap [CMD]</code></td>
+<td>Afficher le récapitulatif avant confirmation</td>
+</tr>
+<tr>
+<td><code>ENVOYER CMD-&lt;n°&gt;</code></td>
+<td>Confirmation du vendeur (G6) : transmission à l'usine par le canal configuré</td>
+</tr>
+<tr>
+<td><code>/statut [CMD]</code></td>
+<td>Statut (bloquée, prête, transmise, à lancer dans Diamant, accusée)</td>
+</tr>
+<tr>
+<td><code>/annuler [CMD]</code></td>
+<td>Annuler une commande non transmise</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="implantation-et-verifications">Implantation et vérifications</h2>
+<h3 id="meci-liaisonmaster">MECI-LiaisonMaster</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/prerequis [site]</code></td>
+<td>Dossier de prérequis</td>
+</tr>
+<tr>
+<td><code>/changement [intervention]</code></td>
+<td>Demande de changement</td>
+</tr>
+<tr>
+<td><code>/approbation-script [script]</code></td>
+<td>Demande d'approbation de script</td>
+</tr>
+<tr>
+<td><code>/compte-rendu [client]</code></td>
+<td>Compte rendu pour l'équipe TI</td>
+</tr>
+<tr>
+<td><code>/contacts</code></td>
+<td>Matrice des rôles et responsabilités</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-endpointauditor">MECI-EndpointAuditor</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/script-poste [contexte]</code></td>
+<td>Préparer l'exécution des scripts de vérification B-01, B-02, BE-02, BE-03 (ou un script complémentaire, lecture seule)</td>
+</tr>
+<tr>
+<td><code>/analyser [résultats]</code></td>
+<td>Analyser les résultats d'audit</td>
+</tr>
+<tr>
+<td><code>/antivirus [résultats]</code></td>
+<td>Contrôle antivirus et exclusions</td>
+</tr>
+<tr>
+<td><code>/distributeur [site]</code></td>
+<td>Mode auto-évaluation chez un distributeur</td>
+</tr>
+<tr>
+<td><code>/ecarts</code></td>
+<td>Lister les écarts priorisés</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-accessauditor">MECI-AccessAuditor</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/script-acces [contexte]</code></td>
+<td>Préparer l'exécution du script de vérification BE-04, BE-05 (ou un script complémentaire)</td>
+</tr>
+<tr>
+<td><code>/analyser-acces [résultats]</code></td>
+<td>Analyser les permissions</td>
+</tr>
+<tr>
+<td><code>/comptes [résultats]</code></td>
+<td>Repérer comptes génériques ou partagés</td>
+</tr>
+<tr>
+<td><code>/moindre-privilege</code></td>
+<td>Évaluer le moindre privilège</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-networkauditor">MECI-NetworkAuditor</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/flux [secteurs]</code></td>
+<td>Construire la matrice des flux requis</td>
+</tr>
+<tr>
+<td><code>/analyser-reseau [exports]</code></td>
+<td>Comparer flux requis et observés</td>
+</tr>
+<tr>
+<td><code>/test-connectivite [cibles]</code></td>
+<td>Préparer l'exécution des scripts de vérification C-01, F-01 (ou un test complémentaire, lecture seule)</td>
+</tr>
+<tr>
+<td><code>/courriel [domaine]</code></td>
+<td>Contrôler la sécurité du canal courriel</td>
+</tr>
+<tr>
+<td><code>/ecarts</code></td>
+<td>Lister les écarts priorisés</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-flowtester">MECI-FlowTester</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/scenarios [site]</code></td>
+<td>Définir les scénarios et critères</td>
+</tr>
+<tr>
+<td><code>/proc-test [scenario]</code></td>
+<td>Rédiger la procédure de test</td>
+</tr>
+<tr>
+<td><code>/analyser-mesures [fichier]</code></td>
+<td>Analyser les mesures</td>
+</tr>
+<tr>
+<td><code>/courriel-soumissions</code></td>
+<td>Scénario S1 : réception des soumissions</td>
+</tr>
+<tr>
+<td><code>/verdict</code></td>
+<td>Verdict par scénario</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-deploymaster">MECI-DeployMaster</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/plan-deploiement [site]</code></td>
+<td>Plan de vagues</td>
+</tr>
+<tr>
+<td><code>/script-deploiement [poste ou lot]</code></td>
+<td>Script de déploiement (simulation par défaut)</td>
+</tr>
+<tr>
+<td><code>/retour-arriere [vague]</code></td>
+<td>Plan de retour arrière</td>
+</tr>
+<tr>
+<td><code>/precontroles [lot]</code></td>
+<td>Pré-contrôles d'une vague</td>
+</tr>
+<tr>
+<td><code>/bilan-vague [résultats]</code></td>
+<td>Analyser les résultats d'une vague</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-reportmaster">MECI-ReportMaster</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/rapport [site]</code></td>
+<td>Rapport de préparation</td>
+</tr>
+<tr>
+<td><code>/ecarts [site]</code></td>
+<td>Liste d'écarts priorisés</td>
+</tr>
+<tr>
+<td><code>/pv-recette [site]</code></td>
+<td>Brouillon de PV de recette</td>
+</tr>
+<tr>
+<td><code>/synthese [dossier]</code></td>
+<td>Synthèse pour la direction</td>
+</tr>
+<tr>
+<td><code>/couverture</code></td>
+<td>Couverture de l'évaluation par volet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bases-de-donnees-diamant">Bases de données Diamant</h2>
+<h3 id="meci-diamantdba">MECI-DiamantDBA</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cartographier [base]</code></td>
+<td>Lire le catalogue et mettre à jour la carte du schéma</td>
+</tr>
+<tr>
+<td><code>/relations [table]</code></td>
+<td>Clés, dépendances et cascades d'une table, y compris entre bases</td>
+</tr>
+<tr>
+<td><code>/requete [question]</code></td>
+<td>Rédiger et exécuter une requête de lecture</td>
+</tr>
+<tr>
+<td><code>/expliquer [requête]</code></td>
+<td>Expliquer une requête et son plan d'exécution</td>
+</tr>
+<tr>
+<td><code>/comparer [base A] [base B]</code></td>
+<td>Comparer structure, index, clés et déclencheurs de deux bases</td>
+</tr>
+<tr>
+<td><code>/oublis-options [export]</code></td>
+<td>Options probablement oubliées ou isolées entre produits liés</td>
+</tr>
+<tr>
+<td><code>/propager-option [option]</code></td>
+<td>Produits auxquels une option nouvelle devrait s'appliquer, puis association G8 sur la liste approuvée</td>
+</tr>
+<tr>
+<td><code>/brief-support [sujet]</code></td>
+<td>Brief de support Diamant (SUP-<n°>), contrôlé, envoyé par un humain</td>
+</tr>
+<tr>
+<td><code>/index [base] [table]</code></td>
+<td>Index d'une table : colonnes, unicité, doublons, manquants probables</td>
+</tr>
+<tr>
+<td><code>/portee [opération]</code></td>
+<td>Mesurer la portée d'une écriture sans la préparer</td>
+</tr>
+<tr>
+<td><code>/plan-ecriture [opération]</code></td>
+<td>Ouvrir un dossier ECR-<n°> (plan, retour arrière, risque)</td>
+</tr>
+<tr>
+<td><code>/risque [ECR-n°]</code></td>
+<td>Détail du score de risque</td>
+</tr>
+<tr>
+<td><code>/retour-arriere [ECR-n°]</code></td>
+<td>Script et état du retour arrière</td>
+</tr>
+<tr>
+<td><code>CONFIRMER ECR-&lt;n°&gt;</code></td>
+<td>Confirmation 1 (G8), tapée par un humain</td>
+</tr>
+<tr>
+<td><code>APPLIQUER ECR-&lt;n°&gt; &lt;empreinte&gt;</code></td>
+<td>Confirmation 2 (G8), tapée par un humain</td>
+</tr>
+</tbody>
+</table></div>
+<p class="doc-source">Document mis à jour le 2026-12-20. MECI est en phase d'essai.</p></article></main>
+</body>
+</html>

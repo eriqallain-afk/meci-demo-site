@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Présentation et guide | MECI</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../eaia-theme.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="presentation.html" aria-current=page>Présentation et guide</a><a href="commandes.html">Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<h1 id="meci-presentation-et-guide-dutilisation">MECI : présentation et guide d'utilisation</h1>
+<p>Du plan à la soumission. De l'implantation au soutien.</p>
+<h2 id="1-meci-en-bref">1. MECI en bref</h2>
+<p>Un vendeur reçoit un plan de construction. Il doit repérer chaque porte et chaque fenêtre, relever les dimensions, démêler les contradictions, puis tout saisir dans Diamant. <strong>MECI fait ce travail de préparation. Le vendeur garde la décision.</strong></p>
+<p>MECI est une équipe de 15 assistants d'intelligence artificielle conçue pour MEC-INOV, ses usines et ses distributeurs. Elle travaille avec Diamant, sans le remplacer.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ce que MECI fait</th>
+<th>Ce que MEC-INOV y gagne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lit le plan et le document explicatif, et dresse la liste des portes et fenêtres</td>
+<td>Moins de relevés et de saisie à la main</td>
+</tr>
+<tr>
+<td>Signale les contradictions, les cotes douteuses et les sens d'ouverture inhabituels</td>
+<td>Des erreurs repérées avant la fabrication</td>
+</tr>
+<tr>
+<td>Pose seulement les questions dont la réponse manque</td>
+<td>Une soumission complète, avec moins d'allers-retours</td>
+</tr>
+<tr>
+<td>Vérifie les postes, les accès, l'antivirus et le réseau, en lecture seule</td>
+<td>Des implantations préparées de la même façon partout</td>
+</tr>
+<tr>
+<td>Analyse et compare les bases SQL de Diamant, et cherche les options oubliées entre produits liés</td>
+<td>Un catalogue plus cohérent</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-ce-qui-distingue-meci">2. Ce qui distingue MECI</h2>
+<ul>
+<li><strong>Conçu pour votre métier.</strong> MECI connaît les ouvertures brutes, les sens d'ouverture, les fenêtres à mesurer sur place et le rôle de Diamant dans le calcul des prix.</li>
+<li><strong>Chaque valeur a sa source.</strong> Une dimension ou une option indique d'où elle vient : le plan, le document, le vendeur ou une valeur par défaut autorisée.</li>
+<li><strong>Rien n'est deviné.</strong> Une information absente devient une question. Une cote incertaine reste « À mesurer ».</li>
+<li><strong>Diamant reste maître.</strong> Codes de produit, dimensions de commande, prix et taxes sont calculés par Diamant.</li>
+<li><strong>Aucun accès à la base pour les soumissions.</strong> MECI prépare un fichier. MEC-INOV décide quand et où l'importer.</li>
+</ul>
+<h2 id="3-du-plan-a-la-commande">3. Du plan à la commande</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Qui</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lecture</td>
+<td>MECI</td>
+<td>Liste des portes et fenêtres, avec la page source et un niveau de confiance</td>
+</tr>
+<tr>
+<td>2. Validation de la liste</td>
+<td><strong>Le vendeur</strong></td>
+<td>Contradictions tranchées, liste approuvée</td>
+</tr>
+<tr>
+<td>3. Questions</td>
+<td>MECI, puis <strong>le vendeur</strong></td>
+<td>Les réponses manquantes sont fournies</td>
+</tr>
+<tr>
+<td>4. Fichier pour Diamant</td>
+<td>MECI</td>
+<td>Un fichier complet et lisible, prêt à vérifier</td>
+</tr>
+<tr>
+<td>5. Import et prix</td>
+<td><strong>MEC-INOV, dans Diamant</strong></td>
+<td>Soumission chiffrée, que le vendeur approuve</td>
+</tr>
+<tr>
+<td>6. Commande</td>
+<td>MECI prépare, <strong>le vendeur confirme</strong></td>
+<td>Dossier de commande, bloqué tant qu'une cote reste « À mesurer »</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-exemple-un-bungalow-a-renover">4. Exemple : un bungalow à rénover</h2>
+<p>Projet entièrement fictif : un plan d'étage, un tableau des portes et fenêtres et une note de l'entrepreneur. En tout, 6 types et 10 ouvertures.</p>
+<p>Plan : <a href="PLAN_FICTIF.pdf">ouvrir le plan fictif (PDF)</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ce que MECI relève</th>
+<th>Ce qui se passe ensuite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1</strong> : le tableau indique 3 fenêtres, le plan révisé en montre 4</td>
+<td>Le vendeur tranche : 4</td>
+</tr>
+<tr>
+<td><strong>F3</strong> : fenêtres existantes, cotes approximatives</td>
+<td>Marquées « À mesurer »</td>
+</tr>
+<tr>
+<td><strong>P2</strong> : le client hésite entre 72 et 96 po</td>
+<td>Marquée « À mesurer »</td>
+</tr>
+<tr>
+<td><strong>F4</strong> : s'ouvre à droite, alors que les F1 s'ouvrent à gauche</td>
+<td>Signalée comme erreur à vérifier</td>
+</tr>
+<tr>
+<td>10 réponses absentes des documents</td>
+<td>10 questions précises au vendeur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sans ce contrôle, une fenêtre F1 aurait pu manquer à la commande.</p>
+<h2 id="5-guide-dutilisation">5. Guide d'utilisation</h2>
+<h3 id="avant-de-commencer">Avant de commencer</h3>
+<ol>
+<li>Préparez le plan (PDF ou image) et le document explicatif, s'il y en a un.</li>
+<li>Pendant les essais, utilisez seulement des documents fictifs ou anonymisés. Les fichiers joints sont traités par le fournisseur d'IA choisi.</li>
+<li>Donnez un code au projet, par exemple <code>DEMO-01</code>.</li>
+</ol>
+<h3 id="preparer-une-soumission">Préparer une soumission</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vous voulez…</th>
+<th>Ouvrez</th>
+<th>Écrivez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire un plan</td>
+<td>PlanReader</td>
+<td><code>/lire-plan</code>, avec le plan joint</td>
+</tr>
+<tr>
+<td>Voir les questions en suspens</td>
+<td>PlanReader</td>
+<td><code>/questions</code></td>
+</tr>
+<tr>
+<td>Corriger une ouverture</td>
+<td>PlanReader</td>
+<td><code>/corriger F1</code>, puis la correction</td>
+</tr>
+<tr>
+<td>Obtenir la fiche de chaque porte et fenêtre</td>
+<td>PlanReader</td>
+<td><code>/descriptif-ouvertures</code></td>
+</tr>
+<tr>
+<td>Lire un gros plan par sections</td>
+<td>PlanReader</td>
+<td><code>/lots-plan</code>, avec le nom du plan et le nombre de pages</td>
+</tr>
+<tr>
+<td>Préparer la soumission</td>
+<td>QuoteMaster</td>
+<td><code>/soumission</code>, avec la liste validée</td>
+</tr>
+<tr>
+<td>Voir les réponses manquantes</td>
+<td>QuoteMaster</td>
+<td><code>/questions-vendeur</code></td>
+</tr>
+<tr>
+<td>Préparer la commande</td>
+<td>OrderMaster</td>
+<td><code>/commande</code>, avec le numéro de soumission</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="preparer-une-implantation">Préparer une implantation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Vous voulez…</th>
+<th>Ouvrez</th>
+<th>Écrivez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dresser les prérequis d'un site</td>
+<td>LiaisonMaster</td>
+<td><code>/prerequis</code></td>
+</tr>
+<tr>
+<td>Vérifier un poste</td>
+<td>EndpointAuditor</td>
+<td><code>/script-poste</code></td>
+</tr>
+<tr>
+<td>Vérifier les accès et les comptes</td>
+<td>AccessAuditor</td>
+<td><code>/script-acces</code></td>
+</tr>
+<tr>
+<td>Établir les communications réseau requises</td>
+<td>NetworkAuditor</td>
+<td><code>/flux</code></td>
+</tr>
+<tr>
+<td>Tester la chaîne, du courriel aux automates</td>
+<td>FlowTester</td>
+<td><code>/scenarios</code></td>
+</tr>
+<tr>
+<td>Planifier un déploiement par vagues</td>
+<td>DeployMaster</td>
+<td><code>/plan-deploiement</code></td>
+</tr>
+<tr>
+<td>Produire le rapport de préparation</td>
+<td>ReportMaster</td>
+<td><code>/rapport</code></td>
+</tr>
+<tr>
+<td>Comparer deux bases Diamant</td>
+<td>DiamantDBA</td>
+<td><code>/comparer</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Vous ne savez pas à qui vous adresser ?</strong> Ouvrez RouterIA et décrivez votre besoin dans vos mots : il vous dirige vers le bon assistant.</p>
+<h3 id="lire-les-resultats">Lire les résultats</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mention</th>
+<th>Ce qu'elle veut dire</th>
+<th>Quoi faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>À confirmer</strong></td>
+<td>L'information est absente ou incertaine</td>
+<td>Fournir la réponse</td>
+</tr>
+<tr>
+<td><strong>À mesurer</strong></td>
+<td>La cote doit être prise sur place</td>
+<td>Mesurer, puis approuver la soumission révisée</td>
+</tr>
+<tr>
+<td><strong>Erreur à vérifier</strong></td>
+<td>Une valeur ne concorde pas avec les autres</td>
+<td>Corriger, ou confirmer l'exception</td>
+</tr>
+<tr>
+<td><strong>OK, ÉCART ou INCONNU</strong></td>
+<td>Résultat d'une vérification technique</td>
+<td>Corriger les écarts ; fournir la référence si « inconnu »</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-vos-garanties">6. Vos garanties</h2>
+<ul>
+<li><strong>Vous décidez.</strong> La liste des ouvertures, la soumission et la commande exigent chacune l'accord du vendeur.</li>
+<li><strong>Vérifications en lecture seule.</strong> Les audits ne modifient aucun poste. Tout script est approuvé par une personne avant d'être exécuté.</li>
+<li><strong>Base Diamant protégée.</strong> Toute écriture demanderait deux confirmations et un retour arrière testé, d'abord sur une copie de test.</li>
+<li><strong>Tout est retraçable.</strong> Le plan source, les corrections et les validations restent au dossier.</li>
+</ul>
+<h2 id="7-ou-en-est-meci">7. Où en est MECI</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Réalisé</th>
+<th>À faire ensemble</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 assistants et 4 parcours guidés</td>
+<td>Essais avec vos vendeurs</td>
+</tr>
+<tr>
+<td>Démonstration complète sur un projet fictif</td>
+<td>Lecture de vrais plans anonymisés, pour mesurer la précision</td>
+</tr>
+<tr>
+<td>Fichier de soumission en format provisoire</td>
+<td>Alignement sur un vrai fichier d'import Diamant</td>
+</tr>
+<tr>
+<td>6 scripts de vérification, testés en simulation</td>
+<td>Essai sur un vrai poste Windows</td>
+</tr>
+<tr>
+<td>Portail aux couleurs de MEC-INOV, en préparation</td>
+<td>Validation avec votre équipe TI</td>
+</tr>
+</tbody>
+</table></div>
+<p>MECI est en phase d'essai : il n'est pas encore utilisé en production, n'importe rien dans Diamant et ne transmet aucune commande.</p>
+<h3 id="ce-quil-nous-faut-pour-avancer">Ce qu'il nous faut pour avancer</h3>
+<ol>
+<li>Un vrai fichier de soumission Diamant, anonymisé.</li>
+<li>La liste des questions posées par Diamant pour une porte et une fenêtre, avec les choix et les valeurs par défaut.</li>
+<li>Quelques plans réels anonymisés, avec leurs soumissions.</li>
+<li>Une copie de test de Diamant, coupée de la synchronisation.</li>
+<li>Une personne-ressource chez MEC-INOV et un distributeur pour le pilote.</li>
+</ol>
+<p class="doc-source">Document mis à jour le 2026-12-22. MECI est en phase d'essai.</p></article></main>
+</body>
+</html>

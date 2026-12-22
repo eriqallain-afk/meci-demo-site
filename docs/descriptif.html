@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Descriptif des portes et fenêtres | MECI</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../eaia-theme.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="presentation.html">Présentation et guide</a><a href="commandes.html">Commandes des assistants</a><a href="descriptif.html" aria-current=page>Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<h1 id="descriptif-des-portes-et-fenetres">Descriptif des portes et fenêtres</h1>
+<p>Compétence du rôle <code>MECI-PlanReader</code> (v1.1), ajoutée dans les paquets 0.6.0. Elle produit <strong>le fichier qui explique et décrit les portes et fenêtres</strong> d'un ou de plusieurs plans, y compris les gros plans (immeubles, plusieurs bâtiments).</p>
+<h2 id="1-pourquoi">1. Pourquoi</h2>
+<p><code>/lire-plan</code> produit une liste d'ouvertures (repère, dimensions, quantité) pour la soumission. Le descriptif ajoute ce que la liste ne porte pas : <strong>la fiche de chaque type</strong> (opération, sens, matériau, couleurs, vitrage, quincaillerie, performance, moustiquaire), lue dans le plan et dans le <strong>document explicatif</strong> joint au plan, avec la provenance de chaque valeur. Il répond d'avance aux questions de configuration de l'application de Mec-Inov, sans rien deviner.</p>
+<h2 id="2-flux">2. Flux</h2>
+<pre><code>Plan(s) + document explicatif
+   │
+   ├─ gros plan : runtime lots → lecture lot par lot (statut a_lire → en_cours → lu)
+   ▼
+descriptif.json  ──► runtime verifier   (COMPLET 0 / INCOMPLET 1 / BLOQUÉ 2)
+   │             ──► runtime rapprocher (contre l'extraction de /lire-plan)
+   ▼
+DESCRIPTIF_OUVERTURES.md  ──► vendeur : arbitre, confirme, valide (G4)  ──► MECI-QuoteMaster
+</code></pre>
+<h2 id="3-gros-plans">3. Gros plans</h2>
+<p>Un plan d'immeuble dépasse vite ce qu'une session lit d'un coup. La lecture se fait <strong>par lots de pages</strong> :</p>
+<ol>
+<li><code>python runtime/descriptif.py lots PL-A 64 --taille 8</code> produit les lots <code>PL-A-L01</code> à <code>PL-A-L08</code>, statut <code>a_lire</code>.</li>
+<li>L'agent lit un lot, ajoute ses ouvertures (champ <code>lot</code>), passe le lot à <code>lu</code> (ou <code>illisible</code>).</li>
+<li>Le fichier sert de point de reprise : une autre session reprend au premier lot non <code>lu</code>.</li>
+<li>Le contrôle refuse de déclarer complet un plan dont une page n'est couverte par aucun lot, ou dont un lot n'est pas <code>lu</code>.</li>
+</ol>
+<p>Les repères sont uniques par plan et par bâtiment : <code>A-F101</code> et <code>B-F101</code> peuvent coexister ; un même repère deux fois dans le même bâtiment bloque.</p>
+<h2 id="4-format-du-fichier-version-1-provisoire">4. Format du fichier (version 1, provisoire)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projet</code>, <code>synthetique</code></td>
+<td>code du projet ; <code>true</code> pour un exemple fictif</td>
+</tr>
+<tr>
+<td><code>documents[]</code></td>
+<td><code>id</code>, <code>titre</code>, <code>nb_pages</code> — documents explicatifs</td>
+</tr>
+<tr>
+<td><code>plans[]</code></td>
+<td><code>id</code>, <code>titre</code>, <code>nb_pages</code>, <code>batiment</code></td>
+</tr>
+<tr>
+<td><code>lots[]</code></td>
+<td><code>id</code>, <code>plan</code>, <code>pages</code> [début, fin], <code>statut</code> (<code>a_lire</code>, <code>en_cours</code>, <code>lu</code>, <code>illisible</code>), <code>contenu</code></td>
+</tr>
+<tr>
+<td><code>types[]</code></td>
+<td><code>code</code>, <code>categorie</code> (<code>fenetre</code>, <code>porte</code>, <code>porte-fenetre</code>, <code>porte-garage</code>, <code>autre</code>), <code>description</code>, <code>source</code>, <code>attributs</code></td>
+</tr>
+<tr>
+<td><code>ouvertures[]</code></td>
+<td><code>repere</code>, <code>type</code>, <code>plan</code>, <code>lot</code>, <code>batiment</code>, <code>niveau</code>, <code>facade</code>, <code>quantite</code>, <code>largeur</code>, <code>hauteur</code> ou <code>a_mesurer</code>, <code>hauteur_allege</code> et <code>hauteur_linteau</code> (lues sur l'élévation ou la coupe, facultatives), <code>sens_ouverture</code> (si différent du type), <code>source</code>, <code>confiance</code></td>
+</tr>
+<tr>
+<td><code>tolerance_hauteur_mm</code> (racine, facultatif)</td>
+<td>écart de hauteur accepté avant signalement, fourni par Mec-inov ; absent : écarts signalés au millimètre</td>
+</tr>
+<tr>
+<td><code>contradictions[]</code></td>
+<td><code>sujet</code>, <code>source_a</code>, <code>source_b</code>, <code>arbitrage</code> (vide tant que le vendeur n'a pas tranché)</td>
+</tr>
+<tr>
+<td><code>questions[]</code></td>
+<td>questions ouvertes pour le vendeur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Attribut d'un type : soit une chaîne (<code>"à confirmer"</code>), soit <code>{"valeur", "provenance": "plan"|"document"|"vendeur", "page" ou "document"}</code>. Attendus : <code>operation</code>, <code>materiau</code>, <code>couleur_ext</code>, <code>vitrage</code>.</p>
+<p>Exemple fictif complet (immeuble à deux bâtiments, cinq lots, un lot en cours, une contradiction, une porte « À mesurer », un sens d'ouverture discordant) : <code>examples/plans/descriptif-ouvertures-fictif.json</code>.</p>
+<h2 id="5-controles">5. Contrôles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BLOQUÉ</strong> (2)</td>
+<td>clé inconnue, projet ou plan absent, repère en double, quantité invalide, source manquante, provenance invalide, document source inconnu, lot ou plan inconnu</td>
+</tr>
+<tr>
+<td><strong>INCOMPLET</strong> (1)</td>
+<td>lot non <code>lu</code>, pages non couvertes, type absent ou inutilisé, attribut attendu « à confirmer », confiance moyenne ou basse, « À mesurer », dimensions manquantes, contradiction non arbitrée, sens d'ouverture discordant sur une façade, erreur de grandeur repérée par l'élévation (voir ci-dessous)</td>
+</tr>
+<tr>
+<td><strong>COMPLET</strong> (0)</td>
+<td>aucun des cas précédents ; la validation du vendeur (G4) reste obligatoire</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le sens d'ouverture discordant reste signalé même confirmé (décision de la rencontre avec la direction, fiche v1.2).</p>
+<p><strong>Erreur de grandeur (hauteurs d'élévation).</strong> Quand l'allège (plancher → bas de l'ouverture) et le linteau (plancher → haut) sont lus sur l'élévation ou la coupe, le contrôle signale :</p>
+<ul>
+<li>une hauteur d'ouverture différente de « linteau − allège » ;</li>
+<li>sur une même façade et un même niveau, une fenêtre dont l'allège est au même niveau que ses voisines mais dont le linteau est plus haut ou plus bas : sa grandeur est probablement incorrecte ;</li>
+<li>un linteau qui n'est pas plus haut que l'allège, une hauteur sans unité (« à confirmer »).</li>
+</ul>
+<p>Une fenêtre dont l'allège diffère (ex. salle de bain, cage d'escalier) n'est pas comparée aux autres. Les dimensions sont converties en millimètres (mm, cm, m, po, pi, pieds-pouces) ; un nombre sans unité n'est jamais deviné. Les écarts sont signalés au vendeur, jamais corrigés (G4).</p>
+<h2 id="6-limites">6. Limites</h2>
+<ul>
+<li>Le format n'est pas celui de Diamant : il sera aligné quand Mec-Inov fournira un fichier d'import réel et la liste des questions de configuration.</li>
+<li>La lecture du plan (vision, OCR) est faite par le modèle ; le runtime contrôle le résultat, il ne lit pas les PDF.</li>
+<li>ChatGPT sans exécution de code : les contrôles sont appliqués à la main par l'agent, qui le dit.</li>
+<li>Plans et documents sont des informations de tiers : ils restent dans le dossier du projet.</li>
+</ul>
+<p class="doc-source">Document mis à jour le 2026-12-21. MECI est en phase d'essai.</p></article></main>
+</body>
+</html>
