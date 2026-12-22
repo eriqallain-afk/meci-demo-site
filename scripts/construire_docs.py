@@ -6,7 +6,7 @@ Dépendance : pip install markdown
 Seuls les documents déclarés dans PAGES sont publiés : ce site est accessible à tous.
 Ne modifiez pas docs/ à la main : corrigez la source, puis relancez ce script.
 """
-import argparse, html, re, subprocess, sys
+import argparse, html, json, re, subprocess, sys
 from pathlib import Path
 import markdown
 
@@ -14,8 +14,8 @@ RACINE = Path(__file__).resolve().parent.parent
 K, R = "MECI-SHARED/50_KNOWLEDGE/", "MECI-SHARED/80_RUNBOOKS/"
 PLAN = "40_PLUGINS/claude/meci-staging/examples/demo-diamant/PLAN_FICTIF.pdf"
 GROUPES = [
-    ("Accueil et dossiers", ["MECI-OPS-RouterIA", "MECI-OPS-DossierIA"]),
     ("Soumissions", ["MECI-PlanReader", "MECI-QuoteMaster", "MECI-OrderMaster"]),
+    ("Accueil et dossiers", ["MECI-OPS-RouterIA", "MECI-OPS-DossierIA"]),
     ("Implantation et vérifications", ["MECI-LiaisonMaster", "MECI-EndpointAuditor", "MECI-AccessAuditor",
      "MECI-NetworkAuditor", "MECI-FlowTester", "MECI-DeployMaster", "MECI-ReportMaster"]),
     ("Bases de données Diamant", ["MECI-DiamantDBA"]),
@@ -43,6 +43,10 @@ def sections(t, titres):
 def presentation(lire):
     t = lire("00_DOCS/PRESENTATION_ET_GUIDE_MECI.md")
     return remplacer(t, f"[`PLAN_FICTIF.pdf`](../{PLAN})", "[ouvrir le plan fictif (PDF)](PLAN_FICTIF.pdf)")
+
+
+def plan_commande(lire):
+    return lire("00_DOCS/GUIDE_PLAN_A_COMMANDE.md")
 
 
 def commandes(lire):
@@ -76,6 +80,7 @@ def descriptif(lire):
 
 
 PAGES = [
+    ("plan-commande", "Du plan à la commande", "Lecture du plan, vérification des erreurs, soumission, import dans Diamant et commande à l'usine.", plan_commande, ["00_DOCS/GUIDE_PLAN_A_COMMANDE.md"]),
     ("presentation", "Présentation et guide", "Ce que fait MECI, un exemple complet, le guide d'utilisation et les garanties.", presentation, ["00_DOCS/PRESENTATION_ET_GUIDE_MECI.md"]),
     ("commandes", "Commandes des assistants", "Toutes les commandes, assistant par assistant, avec leur rôle.", commandes, [K + "REF__AGENT_COMMAND_REFERENCE_V1.md"]),
     ("descriptif", "Descriptif des portes et fenêtres", "Lecture d'un plan, gros plans par lots, format du fichier et contrôles.", descriptif, [K + "DESCRIPTIF_OUVERTURES.md"]),
@@ -98,7 +103,7 @@ def gabarit(titre, corps, actif, pied):
 <link rel="stylesheet" href="../docs.css">
 </head>
 <body>
-<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil">{LOGO}</a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil">{LOGO}</a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#demo">Démonstration</a><a href="../marche.html">Prix du marché</a></nav></div></header>
 <main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents">{menu}</aside><article class="doc">
 {corps}
 <p class="doc-source">{pied}</p></article></main>
@@ -136,6 +141,11 @@ def main():
         cartes += f'<a class="resource" href="{slug}.html"><div><h3>{html.escape(titre)}</h3><p>{html.escape(desc)}</p></div></a>'
     accueil = f'<h1>Documentation</h1><p>Les documents de MECI pour les équipes de MEC-INOV.</p><div class="resource-grid">{cartes}</div>'
     sortie["index.html"] = gabarit("Documentation", accueil, "", "MECI est en phase d'essai.").encode()
+
+    demo = Path(PLAN).parent.as_posix()
+    avant, final = (json.loads(lire(f"{demo}/{n}.json")) for n in ("QUESTIONS_AVANT_VENDEUR", "SOUMISSION_TEST"))
+    donnees = {"lignes": final["lignes"], "questions": avant["questions_au_vendeur"]}
+    sortie["donnees-demo.js"] = ("// Généré par scripts/construire_docs.py : ne pas modifier.\nconst DEMO=" + json.dumps(donnees, ensure_ascii=False) + ";\n").encode()
 
     docs = RACINE / "docs"
     if a.check:

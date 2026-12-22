@@ -10,69 +10,10 @@
 <link rel="stylesheet" href="../docs.css">
 </head>
 <body>
-<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#simulation">Simulation</a></nav></div></header>
-<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="presentation.html">Présentation et guide</a><a href="commandes.html" aria-current=page>Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#demo">Démonstration</a><a href="../marche.html">Prix du marché</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="plan-commande.html">Du plan à la commande</a><a href="presentation.html">Présentation et guide</a><a href="commandes.html" aria-current=page>Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
 <h1 id="commandes-des-assistants">Commandes des assistants</h1>
 <p>Écrivez la commande dans l'assistant indiqué. Remplacez le texte entre crochets par votre information.</p>
-<h2 id="accueil-et-dossiers">Accueil et dossiers</h2>
-<h3 id="meci-ops-routeria">MECI-OPS-RouterIA</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Commande</th>
-<th>Ce qu'elle fait</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/route [message]</code></td>
-<td>Analyser et router une demande</td>
-</tr>
-<tr>
-<td><code>/intent [texte]</code></td>
-<td>Identifier l'intention sans router</td>
-</tr>
-<tr>
-<td><code>/agents</code></td>
-<td>Lister les agents disponibles</td>
-</tr>
-<tr>
-<td><code>/intents</code></td>
-<td>Lister les intentions couvertes</td>
-</tr>
-<tr>
-<td><code>/escalate [raison]</code></td>
-<td>Escalader à l'humain</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="meci-ops-dossieria">MECI-OPS-DossierIA</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Commande</th>
-<th>Ce qu'elle fait</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/dossier [code]</code></td>
-<td>Ouvrir ou consulter un dossier</td>
-</tr>
-<tr>
-<td><code>/archiver [événement]</code></td>
-<td>Ajouter une entrée</td>
-</tr>
-<tr>
-<td><code>/trace [soumission ou commande]</code></td>
-<td>Afficher la chaîne de traçabilité</td>
-</tr>
-<tr>
-<td><code>/clore [code]</code></td>
-<td>Clôturer avec contrôle de complétude</td>
-</tr>
-</tbody>
-</table></div>
 <h2 id="soumissions">Soumissions</h2>
 <h3 id="meci-planreader">MECI-PlanReader</h3>
 <div class="table-wrap"><table>
@@ -176,6 +117,65 @@
 <tr>
 <td><code>/annuler [CMD]</code></td>
 <td>Annuler une commande non transmise</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="accueil-et-dossiers">Accueil et dossiers</h2>
+<h3 id="meci-ops-routeria">MECI-OPS-RouterIA</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/route [message]</code></td>
+<td>Analyser et router une demande</td>
+</tr>
+<tr>
+<td><code>/intent [texte]</code></td>
+<td>Identifier l'intention sans router</td>
+</tr>
+<tr>
+<td><code>/agents</code></td>
+<td>Lister les agents disponibles</td>
+</tr>
+<tr>
+<td><code>/intents</code></td>
+<td>Lister les intentions couvertes</td>
+</tr>
+<tr>
+<td><code>/escalate [raison]</code></td>
+<td>Escalader à l'humain</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="meci-ops-dossieria">MECI-OPS-DossierIA</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dossier [code]</code></td>
+<td>Ouvrir ou consulter un dossier</td>
+</tr>
+<tr>
+<td><code>/archiver [événement]</code></td>
+<td>Ajouter une entrée</td>
+</tr>
+<tr>
+<td><code>/trace [soumission ou commande]</code></td>
+<td>Afficher la chaîne de traçabilité</td>
+</tr>
+<tr>
+<td><code>/clore [code]</code></td>
+<td>Clôturer avec contrôle de complétude</td>
 </tr>
 </tbody>
 </table></div>

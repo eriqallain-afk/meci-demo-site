@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prix publics des outils de lecture de plans et de soumission de portes et fenêtres.">
+<meta name="robots" content="noindex,nofollow">
+<title>MECI | Prix du marché</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="eaia-theme.css">
+<link rel="stylesheet" href="soumission.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="shell top-inner"><a href="index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a>
+ <nav aria-label="Navigation principale"><a href="index.html#demo">Démonstration</a><a href="marche.html">Prix du marché</a><a href="docs/index.html">Documentation</a></nav></div>
+</header>
+<main><section class="shell overview">
+ <div class="section-heading"><div><h1>Prix du marché</h1><p class="intro">Ce que coûtent aujourd’hui les outils de lecture de plans et de soumission de portes et fenêtres.</p></div></div>
+ <form class="panel reglages" onsubmit="return false">
+ <label>Nombre d’utilisateurs<input id="nb" type="number" min="1" max="100" value="3" inputmode="numeric"></label>
+ <label>Outil de lecture de plans<select id="lecture"><option value="kreo">Kreo Pro</option><option value="togal">Togal Growth</option></select></label>
+ <label>Outil de soumission<select id="soum"><option value="leap">Leap</option><option value="sharp">MarketSharp Standard</option></select></label>
+ <label>Montant annuel à comparer (facultatif)<input id="autre" inputmode="decimal" placeholder="Ex. 5000"></label></form>
+ <div class="panel barres"><h3>Coût par année, <span id="nbTexte"></span></h3><div id="barres" aria-live="polite"></div>
+ <p class="muted">Montants dans la devise de chaque site, sans conversion ni taxes. Kreo affiche des dollars américains. Les autres écrivent « $ » sans préciser.</p></div>
+ <div class="bloc-marche"><h3>Licences et services</h3><div class="defile"><table><thead><tr><th>Produit</th><th>Ce qu’il fait</th><th>Prix affiché</th><th>Source</th></tr></thead><tbody><tr><td>Kreo Pro</td><td>Lecture de plans par IA</td><td>175 $ US par utilisateur, par mois, facturé à l’année</td><td><a href="https://www.kreo.net/pricing" target="_blank" rel="noopener">Kreo</a></td></tr><tr><td>Togal Growth</td><td>Lecture de plans par IA</td><td>299 $ par utilisateur, par mois, facturé à l’année. Sur devis à partir de 4 utilisateurs</td><td><a href="https://www.togal.ai/pricing" target="_blank" rel="noopener">Togal</a></td></tr><tr><td>Beam AI</td><td>Lecture de plans par IA</td><td>À partir de 8 000 $ par an et par métier</td><td><a href="https://aipicksy.com/compare/ai-construction-takeoff-tools" target="_blank" rel="noopener">AIPicksy</a> (comparateur)</td></tr><tr><td>Leap</td><td>Soumissions de portes et fenêtres</td><td>299 $ par mois, contrat d’un an. Membre ajouté : 79 $ par mois, gratuit pendant l’offre en cours</td><td><a href="https://leaptodigital.com/pricing/" target="_blank" rel="noopener">Leap</a></td></tr><tr><td>MarketSharp Standard</td><td>Soumissions de portes et fenêtres</td><td>À partir de 182 $ par mois à l’année. Utilisateur ajouté : 40 $</td><td><a href="https://www.marketsharp.com/pricing" target="_blank" rel="noopener">MarketSharp</a></td></tr><tr><td>Windowmaker</td><td>Logiciel de portes et fenêtres</td><td>Aucun prix publié</td><td><a href="https://windowmaker.com/" target="_blank" rel="noopener">Windowmaker</a></td></tr><tr><td>Straight Path</td><td>Vérification ponctuelle d’un serveur SQL</td><td>997 $ par vérification</td><td><a href="https://straightpathsql.com/sql-server-health-check/" target="_blank" rel="noopener">Straight Path</a></td></tr></tbody></table></div></div>
+ <div class="bloc-marche"><h3>Développement sur mesure</h3><div class="defile"><table><thead><tr><th>Travaux</th><th>Prix affiché</th><th>Durée</th><th>Source</th></tr></thead><tbody><tr><td>Système à plusieurs agents IA</td><td>50 000 à 150 000 $</td><td>8 à 16 semaines</td><td><a href="https://www.groovyweb.co/blog/ai-agent-development-cost-guide-2026" target="_blank" rel="noopener">Groovy Web</a></td></tr><tr><td>Système à plusieurs agents IA</td><td>75 000 à 250 000 $ et plus</td><td>3 à 6 mois</td><td><a href="https://sidekick.finance/blog/custom-ai-agent-development-cost-2026" target="_blank" rel="noopener">SideKick</a></td></tr><tr><td>Agent d’extraction de documents seul</td><td>15 000 à 40 000 $</td><td>4 à 10 semaines</td><td><a href="https://www.softermii.com/blog/artificial-intelligence/ai-agent-development-cost" target="_blank" rel="noopener">Softermii</a></td></tr><tr><td>Écriture dans un ERP, en supplément</td><td>20 000 à 60 000 $</td><td>Non indiquée</td><td><a href="https://phosailabs.com/blog/cost-to-build-custom-ai-agents-manufacturing" target="_blank" rel="noopener">Phos AI Labs</a></td></tr></tbody></table></div></div>
+ <div class="bloc-marche"><h3>Comment lire ces prix</h3><ul>
+ <li>Ce sont des ordres de grandeur. Aucun de ces produits n’est identique à MECI.</li>
+ <li>Les prix de développement viennent d’entreprises qui vendent ces services.</li>
+ <li>Prix de licence relevés le 22 décembre 2026. Ils peuvent changer.</li></ul></div>
+</section></main>
+<footer class="footer"><div class="shell footer-inner"><div><span class="mark small"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><p>Intelligence artificielle opérationnelle</p></div><div><strong>MECI / MEC-INOV</strong><p>Démonstration · 22 décembre 2026</p></div></div></footer>
+<script src="marche.js"></script>
+</body>
+</html>

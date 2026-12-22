@@ -1,8 +1,8 @@
 # Site MECI
 
-Site statique pour MEC-INOV : démonstration interactive (données fictives) et documentation d'utilisation.
+Site statique pour MEC-INOV : démonstration du plan à la commande (`index.html`), prix du marché (`marche.html`), audit TI (`audit-ti.html`) et documentation d'utilisation (`docs/`).
 
-**Dépôt public :** n'y déposer aucun prix, document interne, donnée de client ou clé d'accès.
+**Dépôt public :** n'y déposer aucun prix de MECI, document interne, donnée de client ou clé d'accès.
 
 ## Mettre la documentation à jour
 

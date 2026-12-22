@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Du plan à la commande | MECI</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../eaia-theme.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner"><a href="../index.html" class="brand" aria-label="MECI, accueil"><span class="brand-lockup"><span class="mark"><span class="ea">EA</span><span class="bar">|</span><span class="ia">IA</span></span><span class="brand-tagline">Intelligence artificielle opérationnelle</span></span><span class="brand-sep"></span><span class="product">MECI <small>MEC-INOV</small></span></a><nav aria-label="Navigation principale"><a href="index.html">Documentation</a><a href="../index.html#demo">Démonstration</a><a href="../marche.html">Prix du marché</a></nav></div></header>
+<main class="shell doc-shell"><aside class="doc-menu" aria-label="Documents"><a href="plan-commande.html" aria-current=page>Du plan à la commande</a><a href="presentation.html">Présentation et guide</a><a href="commandes.html">Commandes des assistants</a><a href="descriptif.html">Descriptif des portes et fenêtres</a><a href="interventions.html">Parcours d&#x27;intervention et dossier</a></aside><article class="doc">
+<h1 id="du-plan-a-la-commande">Du plan à la commande</h1>
+<p>Le travail du vendeur avec MECI : lire le plan, corriger les erreurs, préparer la soumission, l'importer dans Diamant, puis commander à l'usine.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Assistant</th>
+<th>Qui décide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lecture du plan</td>
+<td>PlanReader</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Vérification des erreurs</td>
+<td>PlanReader et QuoteMaster</td>
+<td><strong>Le vendeur</strong> valide la liste</td>
+</tr>
+<tr>
+<td>3. Soumission</td>
+<td>QuoteMaster</td>
+<td><strong>Le vendeur</strong> répond aux questions</td>
+</tr>
+<tr>
+<td>4. Import dans Diamant</td>
+<td>aucun : l'import est fait par une personne</td>
+<td><strong>Le vendeur</strong> approuve le prix calculé par Diamant</td>
+</tr>
+<tr>
+<td>5. Commande à l'usine</td>
+<td>OrderMaster</td>
+<td><strong>Le vendeur</strong> confirme l'envoi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-lecture-du-plan">1. Lecture du plan</h2>
+<p><strong>Écrivez</strong> <code>/lire-plan</code> dans PlanReader, avec le plan joint et la note de l'entrepreneur s'il y en a une.</p>
+<p><strong>Fichiers acceptés :</strong> PDF, plan numérisé, image ou photo. Un fichier DWG ou DXF qui ne s'ouvre pas doit être exporté en PDF.</p>
+<p><strong>Vous recevez</strong>, pour chaque porte et chaque fenêtre : le repère, le type, la largeur et la hauteur, la quantité, la page d'où vient l'information et un niveau de confiance.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Confiance</th>
+<th>Ce que cela veut dire</th>
+<th>Votre vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haute</td>
+<td>Cote lisible, confirmée par deux sources</td>
+<td>Coup d'œil</td>
+</tr>
+<tr>
+<td>Moyenne</td>
+<td>Une seule source lisible, ou une contradiction</td>
+<td>Vérifier la ligne</td>
+</tr>
+<tr>
+<td>Basse</td>
+<td>Cote floue, partielle ou approximative</td>
+<td>Vérifier la ligne ou marquer « À mesurer »</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour un plan numérisé, une image ou une photo, vérifiez toutes les lignes. Pour un gros plan d'immeuble, <code>/lots-plan</code> découpe la lecture par groupes de pages.</p>
+<h2 id="2-verification-des-erreurs">2. Vérification des erreurs</h2>
+<p>MECI signale les erreurs. Il ne les corrige jamais à votre place.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ce qui est vérifié</th>
+<th>Exemple</th>
+<th>Votre action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantité</td>
+<td>Le tableau indique 3 fenêtres, le plan en montre 4</td>
+<td>Choisir la bonne quantité</td>
+</tr>
+<tr>
+<td>Sens d'ouverture</td>
+<td>Une fenêtre s'ouvre à droite, les autres à gauche</td>
+<td>Corriger, ou confirmer l'exception</td>
+</tr>
+<tr>
+<td>Grandeur d'une fenêtre</td>
+<td>Sur l'élévation, une fenêtre dépasse ses voisines en haut ou en bas</td>
+<td>Vérifier la hauteur</td>
+</tr>
+<tr>
+<td>Cote absente ou douteuse</td>
+<td>Largeur de 72 ou 96 po selon le client</td>
+<td>Marquer « À mesurer »</td>
+</tr>
+<tr>
+<td>Repère</td>
+<td>Une ouverture sans repère, ou absente du tableau</td>
+<td>Compléter la liste</td>
+</tr>
+<tr>
+<td>Plan et note en désaccord</td>
+<td>Deux dimensions différentes pour la même porte</td>
+<td>Choisir la source à retenir</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quand toutes les fenêtres d'une façade s'ouvrent du même côté, MECI l'écrit et ne vous pose pas de question. Une exception que vous confirmez reste inscrite au dossier.</p>
+<p><strong>Commandes utiles :</strong> <code>/verifier-plan</code> pour revoir les écarts, <code>/corriger F1</code> pour corriger une ouverture, <code>/questions</code> pour voir ce qui reste à répondre.</p>
+<p><strong>La soumission ne commence pas avant que vous ayez validé la liste.</strong></p>
+<h2 id="3-soumission">3. Soumission</h2>
+<p><strong>Écrivez</strong> <code>/soumission</code> dans QuoteMaster, avec la liste validée.</p>
+<p>MECI répond aux questions que Diamant pose à l'ajout d'une porte ou d'une fenêtre. Chaque réponse indique sa source : le plan, la note de l'entrepreneur, vous, ou une valeur par défaut autorisée par MEC-INOV. Ce qui manque devient une question, regroupée dans une seule liste avec <code>/questions-vendeur</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Statut du fichier</th>
+<th>Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INCOMPLET</td>
+<td>Il reste des questions obligatoires sans réponse</td>
+</tr>
+<tr>
+<td>COMPLET</td>
+<td>Toutes les questions ont une réponse</td>
+</tr>
+<tr>
+<td>ERREUR À VÉRIFIER</td>
+<td>Un sens d'ouverture diffère des autres</td>
+</tr>
+<tr>
+<td>À MESURER</td>
+<td>Au moins une cote sera prise sur place</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une soumission peut partir avec des cotes « À mesurer ». Une commande, non.</p>
+<h2 id="4-import-dans-diamant">4. Import dans Diamant</h2>
+<ol>
+<li>MECI produit un fichier <code>.json</code> avec <code>/export-erp</code>. Il ne se connecte pas à Diamant.</li>
+<li>Une personne de MEC-INOV ou le vendeur importe le fichier dans Diamant.</li>
+<li>Diamant retrouve le client ou le crée.</li>
+<li><strong>Diamant calcule</strong> le code de produit, la dimension de commande, le prix et les taxes.</li>
+<li>Le vendeur vérifie la soumission chiffrée, l'approuve et la remet à l'entrepreneur.</li>
+</ol>
+<p><strong>État actuel :</strong> le format du fichier est provisoire. Il sera ajusté dès que MEC-INOV fournira un vrai fichier de soumission anonymisé et la liste des questions de Diamant. D'ici là, les fichiers servent aux essais seulement, sur une copie de test de Diamant.</p>
+<h2 id="5-commande-a-lusine">5. Commande à l'usine</h2>
+<p><strong>Écrivez</strong> <code>/commande</code> dans OrderMaster, avec le numéro de la soumission acceptée.</p>
+<p>MECI vérifie avant de préparer la commande :</p>
+<ul>
+<li>la soumission est approuvée par le vendeur et acceptée par l'entrepreneur ;</li>
+<li>les lignes sont identiques à la soumission acceptée ;</li>
+<li>aucune ouverture n'est encore « À mesurer » ;</li>
+<li>le bon de commande, la livraison et le contact au chantier sont remplis ;</li>
+<li>la même commande n'a pas déjà été envoyée.</li>
+</ul>
+<p>Si une cote est encore « À mesurer », la commande est <strong>bloquée</strong>. Une fois la mesure prise, la soumission est révisée et approuvée de nouveau.</p>
+<p>Pour confirmer, le vendeur écrit exactement <code>ENVOYER CMD-</code> suivi du numéro de la commande. « Oui » ou « OK » ne suffisent pas : cela évite d'envoyer la mauvaise commande par réflexe.</p>
+<p><strong>État actuel :</strong> le canal de réception des commandes à l'usine reste à confirmer avec MEC-INOV. MECI prépare la commande, mais n'en transmet aucune.</p>
+<p class="doc-source">Document mis à jour le 2026-12-22. MECI est en phase d'essai.</p></article></main>
+</body>
+</html>
